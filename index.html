@@ -285,6 +285,11 @@
   .foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
   .foot .brand{margin-right:auto}
   .foot p{font-size:14px;color:var(--muted);font-weight:600}
+  .foot-admin{
+    margin-left:auto;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--muted);
+    padding:10px 12px;border-radius:9px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .foot-admin:hover{background:var(--violet-soft);color:var(--ink)}
   .foot-links{display:flex;gap:4px}
   .foot-links a{
     text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink-2);
@@ -637,6 +642,7 @@
 <footer>
   <div class="wrap foot">
     <p>© 2026 Michał Banaszak</p>
+    <a class="foot-admin" href="admin.html">Panel admina</a>
   </div>
 </footer>
 
@@ -661,6 +667,37 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 4200);
   }
+
+  // Widoczność aplikacji sterowana plikiem config.json w repozytorium strony
+  // (panel admina zapisuje go przez GitHub, więc zmiana działa dla wszystkich).
+  // Brak/błąd configu = wszystkie aplikacje widoczne (fail-open).
+  var APP_KEYS = ['sortfoto', 'autoklik', 'ceny'];
+  function applyVisibility(widoczne){
+    var visibleCount = 0;
+    APP_KEYS.forEach(function(key){
+      var show = !widoczne || widoczne[key] !== false;
+      if (show) visibleCount++;
+      var cards = document.querySelectorAll('[data-app="' + key + '"], [data-app-cluster="' + key + '"]');
+      for (var i = 0; i < cards.length; i++) cards[i].hidden = !show;
+      var opts = document.querySelectorAll('[data-app-option="' + key + '"]');
+      for (var j = 0; j < opts.length; j++) opts[j].hidden = !show;
+    });
+    var countEl = document.getElementById('appsCount');
+    var labelEl = document.getElementById('appsCountLabel');
+    if (countEl) countEl.textContent = visibleCount;
+    if (labelEl){
+      labelEl.textContent = visibleCount === 1 ? 'aplikacja'
+        : (visibleCount >= 2 && visibleCount <= 4 ? 'aplikacje' : 'aplikacji');
+    }
+  }
+  fetch('config.json', { cache: 'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(cfg){
+      if (cfg && typeof cfg === 'object' && cfg.widoczne && typeof cfg.widoczne === 'object'){
+        applyVisibility(cfg.widoczne);
+      }
+    })
+    .catch(function(){ /* config niedostępny — wszystkie aplikacje widoczne */ });
 
   // Wersje programów pobierane automatycznie z GitHuba (najnowsze wydanie).
   // Gdy API jest niedostępne, zostaje wersja wpisana w HTML jako zapasowa.

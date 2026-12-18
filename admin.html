@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel admina — Programy Michała Banaszaka</title>
+<style>
+  :root{--ink:#14161f;--ink2:#4a4f63;--line:#e3e5f0;--accent:#4f46e5;--accent2:#7c3aed;--ok:#157347;--err:#b42318;--bg:#f6f7fb;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  main{max-width:640px;margin:0 auto;padding:32px 18px 56px}
+  h1{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--ink2);margin:0 0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 6px 24px rgba(20,22,31,.05)}
+  label{display:block;font-weight:650;margin:0 0 8px}
+  input[type=password]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+  .hint{color:var(--ink2);font-size:14px;margin:10px 0 0}
+  .hint a{color:var(--accent)}
+  button{cursor:pointer;border:0;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:650}
+  .primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;width:100%;margin-top:16px}
+  .primary:disabled{opacity:.55;cursor:not-allowed}
+  .ghost{background:#eef0fa;color:var(--ink)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .row:last-of-type{border-bottom:0}
+  .row b{display:block}
+  .row span{color:var(--ink2);font-size:14px}
+  .switch{position:relative;width:54px;height:30px;flex:none}
+  .switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+  .track{position:absolute;inset:0;background:#c9cde0;border-radius:999px;transition:.2s}
+  .track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  .switch input:checked + .track{background:var(--ok)}
+  .switch input:checked + .track::after{transform:translateX(24px)}
+  .status{margin:14px 0 0;font-size:15px;min-height:24px}
+  .status.ok{color:var(--ok)} .status.err{color:var(--err)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .hidden{display:none!important}
+  a.back{color:var(--accent);text-decoration:none;font-weight:650}
+</style>
+</head>
+<body>
+<main>
+  <p><a class="back" href="index.html">← Wróć do strony</a></p>
+  <h1>Panel admina</h1>
+  <p class="sub">Zaznacz, które programy widzą odwiedzający stronę. Zmiana zapisuje się w repozytorium strony i działa dla wszystkich — zwykle w ciągu minuty.</p>
+
+  <section class="card" id="loginCard">
+    <label for="token">Token dostępu GitHub</label>
+    <input type="password" id="token" autocomplete="off" placeholder="github_pat_…">
+    <p class="hint">Panel loguje Cię Twoim kontem GitHub za pomocą tokenu ograniczonego tylko do repozytorium tej strony. Token utworzysz raz:
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → ustawienia tokenów</a> —
+      nazwa dowolna, <b>Repository access: Only select repositories → filwing/filwing.github.io</b>,
+      uprawnienie <b>Contents: Read and write</b>. Wklejony token zostaje tylko w tej przeglądarce i nigdy nie trafia na stronę.</p>
+    <button class="primary" id="loginBtn">Zaloguj</button>
+    <p class="status" id="loginStatus" role="status"></p>
+  </section>
+
+  <section class="card hidden" id="panelCard">
+    <div class="topbar">
+      <b id="who"></b>
+      <button class="ghost" id="logoutBtn">Wyloguj</button>
+    </div>
+    <div id="rows"></div>
+    <button class="primary" id="saveBtn">Zapisz zmiany</button>
+    <p class="status" id="saveStatus" role="status"></p>
+  </section>
+</main>
+<script>
+(function(){
+  "use strict";
+  var OWNER="filwing", REPO="filwing.github.io", PATH="config.json", BRANCH="main";
+  var APPS=[
+    {key:"sortfoto", name:"SortFoto", meta:"Windows"},
+    {key:"autoklik", name:"AutoKlik PDF", meta:"Windows"},
+    {key:"ceny", name:"Ceny Max", meta:"Android"}
+  ];
+  var token="", configSha=null, config={widoczne:{sortfoto:true,autoklik:true,ceny:true}};
+  var $=function(id){return document.getElementById(id)};
+  function setStatus(el,msg,cls){el.textContent=msg;el.className="status "+(cls||"");}
+  function api(path,opts){
+    opts=opts||{}; opts.headers=Object.assign({
+      "Authorization":"Bearer "+token,
+      "Accept":"application/vnd.github+json",
+      "X-GitHub-Api-Version":"2022-11-28"
+    },opts.headers||{});
+    return fetch("https://api.github.com"+path,opts);
+  }
+  function b64encode(str){return btoa(unescape(encodeURIComponent(str)));}
+  function b64decode(str){return decodeURIComponent(escape(atob(str.replace(/\n/g,""))));}
+
+  function renderRows(){
+    var rows=$("rows"); rows.innerHTML="";
+    APPS.forEach(function(app){
+      var div=document.createElement("div"); div.className="row";
+      div.innerHTML="<div><b></b><span></span></div>"+
+        '<label class="switch"><input type="checkbox" data-key="'+app.key+'"><span class="track"></span></label>';
+      div.querySelector("b").textContent=app.name;
+      div.querySelector("span").textContent=app.meta+" · wyświetlaj na stronie";
+      var cb=div.querySelector("input");
+      cb.checked=config.widoczne[app.key]!==false;
+      cb.addEventListener("change",function(){config.widoczne[app.key]=cb.checked;});
+      rows.appendChild(div);
+    });
+  }
+
+  function loadConfig(){
+    return api("/repos/"+OWNER+"/"+REPO+"/contents/"+PATH+"?ref="+BRANCH).then(function(r){
+      if(r.status===404){configSha=null;return;}
+      if(!r.ok) throw new Error("Nie udało się wczytać konfiguracji (błąd "+r.status+").");
+      return r.json().then(function(j){
+        configSha=j.sha;
+        var parsed=JSON.parse(b64decode(j.content));
+        if(parsed && parsed.widoczne) config.widoczne=Object.assign(config.widoczne,parsed.widoczne);
+      });
+    });
+  }
+
+  function login(t){
+    token=t;
+    setStatus($("loginStatus"),"Sprawdzam konto GitHub…");
+    return api("/user").then(function(r){
+      if(!r.ok) throw new Error("Token nie działa (błąd "+r.status+"). Sprawdź, czy wkleiłeś cały token.");
+      return r.json();
+    }).then(function(u){
+      if(u.login.toLowerCase()!==OWNER) throw new Error("To token konta "+u.login+", a panel jest tylko dla konta "+OWNER+".");
+      return loadConfig().then(function(){
+        try{localStorage.setItem("mb-admin-token",token);}catch(e){}
+        $("who").textContent="Zalogowano jako "+u.login;
+        $("loginCard").classList.add("hidden");
+        $("panelCard").classList.remove("hidden");
+        renderRows();
+      });
+    }).catch(function(e){
+      token="";
+      setStatus($("loginStatus"),e.message,"err");
+    });
+  }
+
+  $("loginBtn").addEventListener("click",function(){
+    var t=$("token").value.trim();
+    if(!t){setStatus($("loginStatus"),"Wklej najpierw token.","err");return;}
+    login(t);
+  });
+  $("token").addEventListener("keydown",function(e){if(e.key==="Enter")$("loginBtn").click();});
+
+  $("logoutBtn").addEventListener("click",function(){
+    token=""; try{localStorage.removeItem("mb-admin-token");}catch(e){}
+    $("panelCard").classList.add("hidden");
+    $("loginCard").classList.remove("hidden");
+    $("token").value="";
+    setStatus($("loginStatus"),"Wylogowano.","ok");
+  });
+
+  $("saveBtn").addEventListener("click",function(){
+    var btn=$("saveBtn"); btn.disabled=true;
+    setStatus($("saveStatus"),"Zapisuję…");
+    var body={
+      message:"Panel admina: widoczność programów na stronie",
+      content:b64encode(JSON.stringify(config,null,2)+"\n"),
+      branch:BRANCH
+    };
+    if(configSha) body.sha=configSha;
+    api("/repos/"+OWNER+"/"+REPO+"/contents/"+PATH,{
+      method:"PUT",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(body)
+    }).then(function(r){
+      if(r.status===409||r.status===422){
+        return loadConfig().then(function(){renderRows();throw new Error("Konfiguracja zmieniła się w międzyczasie — wczytałem świeżą, sprawdź przełączniki i zapisz jeszcze raz.");});
+      }
+      if(!r.ok) throw new Error("Zapis się nie udał (błąd "+r.status+"). Sprawdź, czy token ma uprawnienie Contents: Read and write dla tego repozytorium.");
+      return r.json();
+    }).then(function(j){
+      if(j && j.content) configSha=j.content.sha;
+      setStatus($("saveStatus"),"Zapisano. Odwiedzający zobaczą zmianę zwykle w ciągu minuty.","ok");
+    }).catch(function(e){
+      setStatus($("saveStatus"),e.message,"err");
+    }).finally(function(){btn.disabled=false;});
+  });
+
+  try{
+    var saved=localStorage.getItem("mb-admin-token");
+    if(saved){$("token").value=saved;login(saved);}
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
