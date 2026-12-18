@@ -214,6 +214,20 @@
     .lb-prev{left:8px}.lb-next{right:8px}
   }
 
+  /* ---------- maintenance notice ---------- */
+  .przerwa-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow);padding:56px 40px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:18px;
+  }
+  .przerwa-icon{
+    width:72px;height:72px;border-radius:50%;background:var(--violet-soft);
+    display:grid;place-items:center;color:var(--violet);
+  }
+  .przerwa-card h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;max-width:22em}
+  .przerwa-card p{color:var(--ink-2);font-size:16.5px;max-width:34em}
+  @media (max-width:640px){ .przerwa-card{padding:40px 24px} }
+
   /* ---------- common traits ---------- */
   .traits{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .traits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
@@ -373,8 +387,8 @@
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1>Praktyczne aplikacje, które rozwiązują <span class="grad">konkretne problemy</span></h1>
-        <p class="hero-lead">Nazywam się Michał Banaszak i tworzę programy, z których sam korzystam na co dzień — do porządkowania zdjęć, automatyzacji pracy z dokumentami i sprawdzania cen paliw.</p>
+        <h1 data-hero-naglowek>Praktyczne aplikacje, które rozwiązują <span class="grad">konkretne problemy</span></h1>
+        <p class="hero-lead" data-hero-podtytul>Nazywam się Michał Banaszak i tworzę programy, z których sam korzystam na co dzień — do porządkowania zdjęć, automatyzacji pracy z dokumentami i sprawdzania cen paliw.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#aplikacje">
             Zobacz aplikacje
@@ -405,6 +419,19 @@
       </div>
     </div>
   </div>
+
+  <!-- PRZERWA (tryb przerwy z panelu admina) -->
+  <section id="przerwa" hidden style="padding-top:24px" aria-live="polite">
+    <div class="wrap">
+      <div class="przerwa-card">
+        <span class="przerwa-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        </span>
+        <h2 data-przerwa-tekst>Strona w przebudowie — zapraszam wkrótce.</h2>
+        <p>Programy wrócą tu za chwilę. W pilnej sprawie napisz przez formularz kontaktowy poniżej.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- APPS -->
   <section id="aplikacje" style="padding-top:24px">
@@ -443,7 +470,7 @@
               </a>
               <span class="dl-note"><span data-version-for="sortfoto">Wersja 1.7.1</span> · najnowsze wydanie na GitHubie<br>Instalator z autoaktualizacją</span>
             </div>
-            <div class="changelog"><h4>Co nowego</h4><ul><li><span class="ver">1.7.1</span><span>Przycisk „Postaw mi kawę”, przejście na .NET 10 oraz poprawki bezpieczeństwa i wydajności po audycie.</span></li><li><span class="ver">1.7.0</span><span>Duża aktualizacja: nowy silnik .NET 10, poprawki po audycie bezpieczeństwa i szybsze skanowanie.</span></li><li><span class="ver">1.6.6</span><span>Formularz kontaktowy w programie — wiadomość do autora bez podawania adresu e-mail na stronie.</span></li><li><span class="ver">wcześniej</span><span>Albumy wydarzeń, mapa zdjęć GPS, wykrywanie podobnych ujęć i automatyczne aktualizacje.</span></li></ul></div>
+            <div class="changelog"><h4>Co nowego</h4><ul data-changelog="sortfoto"><li><span class="ver" data-wersja="1.7.1">1.7.1</span><span data-changelog-opis>Przycisk „Postaw mi kawę”, przejście na .NET 10 oraz poprawki bezpieczeństwa i wydajności po audycie.</span></li><li><span class="ver" data-wersja="1.7.0">1.7.0</span><span data-changelog-opis>Duża aktualizacja: nowy silnik .NET 10, poprawki po audycie bezpieczeństwa i szybsze skanowanie.</span></li><li><span class="ver" data-wersja="1.6.6">1.6.6</span><span data-changelog-opis>Formularz kontaktowy w programie — wiadomość do autora bez podawania adresu e-mail na stronie.</span></li><li><span class="ver" data-wersja="wcześniej">wcześniej</span><span data-changelog-opis>Albumy wydarzeń, mapa zdjęć GPS, wykrywanie podobnych ujęć i automatyczne aktualizacje.</span></li></ul></div>
           </div>
 
           <div class="app-visual">
@@ -484,7 +511,7 @@
               </a>
               <span class="dl-note"><span data-version-for="autoklik">Wersja 2.9.8</span> · najnowsze wydanie na GitHubie<br>Instalator z autoaktualizacją</span>
             </div>
-            <div class="changelog"><h4>Co nowego</h4><ul><li><span class="ver">2.9.8</span><span>Przycisk „Postaw mi kawę” w panelu bocznym i w oknie „O programie”.</span></li><li><span class="ver">2.9.7</span><span>Duży przycisk „Miejsce zapisu…” obok START oraz opcjonalny załącznik (plik lub screenshot) w kontakcie z autorem.</span></li><li><span class="ver">wcześniej</span><span>Profile ustawień, usuwanie duplikatów z auto-stopem, pauza F8 i stop F9, wznawianie serii.</span></li></ul></div>
+            <div class="changelog"><h4>Co nowego</h4><ul data-changelog="autoklik"><li><span class="ver" data-wersja="2.9.8">2.9.8</span><span data-changelog-opis>Przycisk „Postaw mi kawę” w panelu bocznym i w oknie „O programie”.</span></li><li><span class="ver" data-wersja="2.9.7">2.9.7</span><span data-changelog-opis>Duży przycisk „Miejsce zapisu…” obok START oraz opcjonalny załącznik (plik lub screenshot) w kontakcie z autorem.</span></li><li><span class="ver" data-wersja="wcześniej">wcześniej</span><span data-changelog-opis>Profile ustawień, usuwanie duplikatów z auto-stopem, pauza F8 i stop F9, wznawianie serii.</span></li></ul></div>
           </div>
 
           <div class="app-visual">
@@ -524,7 +551,7 @@
               </a>
               <span class="dl-note"><span data-version-for="ceny">Wersja v1.11</span> · najnowsze wydanie na GitHubie<br>Plik APK do instalacji na telefonie</span>
             </div>
-            <div class="changelog"><h4>Co nowego</h4><ul><li><span class="ver">v1.11</span><span>Przycisk „Postaw mi kawę” dokładnie w wybranym wariancie D.</span></li><li><span class="ver">v1.10</span><span>Przycisk wsparcia autora i dopracowanie wyglądu A3 z pływającą nawigacją.</span></li><li><span class="ver">wcześniej</span><span>Historia cen z wykresem, kalkulator tankowania, widżet na ekran główny i alerty o zmianach.</span></li></ul></div>
+            <div class="changelog"><h4>Co nowego</h4><ul data-changelog="ceny"><li><span class="ver" data-wersja="v1.11">v1.11</span><span data-changelog-opis>Przycisk „Postaw mi kawę” dokładnie w wybranym wariancie D.</span></li><li><span class="ver" data-wersja="v1.10">v1.10</span><span data-changelog-opis>Przycisk wsparcia autora i dopracowanie wyglądu A3 z pływającą nawigacją.</span></li><li><span class="ver" data-wersja="wcześniej">wcześniej</span><span data-changelog-opis>Historia cen z wykresem, kalkulator tankowania, widżet na ekran główny i alerty o zmianach.</span></li></ul></div>
           </div>
 
           <div class="app-visual">
@@ -668,14 +695,26 @@
     toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 4200);
   }
 
-  // Widoczność aplikacji sterowana plikiem config.json w repozytorium strony
-  // (panel admina zapisuje go przez GitHub, więc zmiana działa dla wszystkich).
-  // Brak/błąd configu = wszystkie aplikacje widoczne (fail-open).
+  // Treść i układ strony sterowane plikiem config.json w repozytorium strony
+  // (panel admina zapisuje go przez GitHub, więc zmiany działają dla wszystkich).
+  // Format: { widoczne, kolejnosc, przerwa, przerwaTekst,
+  //           powitanie:{naglowek,podtytul},
+  //           opisy:{<app>:{opis,funkcje[]}}, conowego:{<app>:[{wersja,opis}]} }
+  // Brak/błąd configu albo pustych pól = domyślne teksty i układ ze strony (fail-open).
   var APP_KEYS = ['sortfoto', 'autoklik', 'ceny'];
+  var CHECK_COLORS = { sortfoto:'#7c3aed', autoklik:'#e23b3b', ceny:'#1f9d55' };
+
+  function isObj(v){ return !!v && typeof v === 'object' && !Array.isArray(v); }
+  function cleanText(v){ return typeof v === 'string' ? v.trim() : ''; }
+  function cleanList(v){
+    if (!Array.isArray(v)) return [];
+    return v.map(cleanText).filter(function(t){ return t.length > 0; });
+  }
+
   function applyVisibility(widoczne){
     var visibleCount = 0;
     APP_KEYS.forEach(function(key){
-      var show = !widoczne || widoczne[key] !== false;
+      var show = !isObj(widoczne) || widoczne[key] !== false;
       if (show) visibleCount++;
       var cards = document.querySelectorAll('[data-app="' + key + '"], [data-app-cluster="' + key + '"]');
       for (var i = 0; i < cards.length; i++) cards[i].hidden = !show;
@@ -690,14 +729,155 @@
         : (visibleCount >= 2 && visibleCount <= 4 ? 'aplikacje' : 'aplikacji');
     }
   }
+
+  function checkIcon(color){
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', '17'); svg.setAttribute('height', '17');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('fill', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'm4.5 12.5 5 5 10-11');
+    path.setAttribute('stroke', color); path.setAttribute('stroke-width', '2.6');
+    path.setAttribute('stroke-linecap', 'round'); path.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  // 1. Opisy i listy funkcji (puste = domyślne teksty ze strony)
+  function applyOpisy(opisy){
+    if (!isObj(opisy)) return;
+    APP_KEYS.forEach(function(key){
+      var entry = opisy[key];
+      if (!isObj(entry)) return;
+      var opis = cleanText(entry.opis);
+      if (opis){
+        var descEl = document.querySelector('[data-desc="' + key + '"]');
+        if (descEl) descEl.textContent = opis;
+      }
+      var funkcje = cleanList(entry.funkcje);
+      if (funkcje.length){
+        var listEl = document.querySelector('[data-features="' + key + '"]');
+        if (listEl){
+          listEl.textContent = '';
+          funkcje.forEach(function(text){
+            var li = document.createElement('li');
+            li.appendChild(checkIcon(CHECK_COLORS[key] || '#7c3aed'));
+            li.appendChild(document.createTextNode(text));
+            listEl.appendChild(li);
+          });
+        }
+      }
+    });
+  }
+
+  // 2. „Co nowego” (pusta lista = domyślna historia ze strony)
+  function applyConowego(conowego){
+    if (!isObj(conowego)) return;
+    APP_KEYS.forEach(function(key){
+      var wpisy = conowego[key];
+      if (!Array.isArray(wpisy)) return;
+      var clean = wpisy.filter(isObj).map(function(w){
+        return { wersja: cleanText(w.wersja), opis: cleanText(w.opis) };
+      }).filter(function(w){ return w.wersja || w.opis; });
+      if (!clean.length) return;
+      var listEl = document.querySelector('[data-changelog="' + key + '"]');
+      if (!listEl) return;
+      listEl.textContent = '';
+      clean.forEach(function(w){
+        var li = document.createElement('li');
+        var ver = document.createElement('span');
+        ver.className = 'ver';
+        ver.setAttribute('data-wersja', w.wersja);
+        ver.textContent = w.wersja;
+        var opis = document.createElement('span');
+        opis.setAttribute('data-changelog-opis', '');
+        opis.textContent = w.opis;
+        li.appendChild(ver);
+        li.appendChild(opis);
+        listEl.appendChild(li);
+      });
+    });
+  }
+
+  // 3. Kolejność kart aplikacji i kart w hero
+  function applyKolejnosc(kolejnosc){
+    if (!Array.isArray(kolejnosc)) return;
+    var order = [];
+    kolejnosc.forEach(function(key){
+      if (APP_KEYS.indexOf(key) !== -1 && order.indexOf(key) === -1) order.push(key);
+    });
+    APP_KEYS.forEach(function(key){ if (order.indexOf(key) === -1) order.push(key); });
+
+    var appsWrap = document.querySelector('.apps');
+    if (appsWrap){
+      order.forEach(function(key, idx){
+        var card = appsWrap.querySelector('[data-app="' + key + '"]');
+        if (card){
+          card.classList.toggle('flip', idx % 2 === 1);
+          appsWrap.appendChild(card);
+        }
+      });
+    }
+    var cluster = document.querySelector('.cluster');
+    if (cluster){
+      var slots = ['cc-sort', 'cc-auto', 'cc-ceny'];
+      order.forEach(function(key, idx){
+        var card = cluster.querySelector('[data-app-cluster="' + key + '"]');
+        if (card){
+          slots.forEach(function(slot){ card.classList.remove(slot); });
+          card.classList.add(slots[idx]);
+          cluster.appendChild(card);
+        }
+      });
+    }
+  }
+
+  // 4. Tekst powitalny hero (puste = domyślny)
+  function applyPowitanie(powitanie){
+    if (!isObj(powitanie)) return;
+    var naglowek = cleanText(powitanie.naglowek);
+    var podtytul = cleanText(powitanie.podtytul);
+    if (naglowek){
+      var h = document.querySelector('[data-hero-naglowek]');
+      if (h) h.textContent = naglowek;
+    }
+    if (podtytul){
+      var p = document.querySelector('[data-hero-podtytul]');
+      if (p) p.textContent = podtytul;
+    }
+  }
+
+  // 6. Tryb przerwy: ukrywa sekcję aplikacji, reszta strony zostaje
+  function applyPrzerwa(cfg){
+    var przerwaEl = document.getElementById('przerwa');
+    var appsEl = document.getElementById('aplikacje');
+    if (!przerwaEl || !appsEl) return;
+    if (cfg.przerwa === true){
+      var tekst = cleanText(cfg.przerwaTekst);
+      if (tekst){
+        var tekstEl = przerwaEl.querySelector('[data-przerwa-tekst]');
+        if (tekstEl) tekstEl.textContent = tekst;
+      }
+      appsEl.hidden = true;
+      przerwaEl.hidden = false;
+    } else {
+      appsEl.hidden = false;
+      przerwaEl.hidden = true;
+    }
+  }
+
   fetch('config.json', { cache: 'no-store' })
     .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(cfg){
-      if (cfg && typeof cfg === 'object' && cfg.widoczne && typeof cfg.widoczne === 'object'){
-        applyVisibility(cfg.widoczne);
-      }
+      if (!isObj(cfg)) return;
+      applyVisibility(cfg.widoczne);
+      applyOpisy(cfg.opisy);
+      applyConowego(cfg.conowego);
+      applyKolejnosc(cfg.kolejnosc);
+      applyPowitanie(cfg.powitanie);
+      applyPrzerwa(cfg);
     })
-    .catch(function(){ /* config niedostępny — wszystkie aplikacje widoczne */ });
+    .catch(function(){ /* config niedostępny — strona w domyślnym układzie */ });
 
   // Wersje programów pobierane automatycznie z GitHuba (najnowsze wydanie).
   // Gdy API jest niedostępne, zostaje wersja wpisana w HTML jako zapasowa.
