@@ -3,5 +3,99 @@
     "sortfoto": true,
     "autoklik": true,
     "ceny": true
+  },
+  "kolejnosc": [
+    "sortfoto",
+    "autoklik",
+    "ceny"
+  ],
+  "przerwa": false,
+  "przerwaTekst": "",
+  "powitanie": {
+    "naglowek": "Praktyczne aplikacje, które rozwiązują konkretne problemy",
+    "podtytul": "Nazywam się Michał Banaszak i tworzę programy, z których sam korzystam na co dzień."
+  },
+  "opisy": {
+    "sortfoto": {
+      "opis": "SortFoto segreguje zdjęcia i filmy według daty wykonania do folderów rok/miesiąc. Pomaga też znaleźć duplikaty i podobne ujęcia, buduje albumy wydarzeń i pokazuje zdjęcia na mapie.",
+      "funkcje": [
+        "Segregacja do folderów rok/miesiąc",
+        "Wykrywanie duplikatów i podobnych zdjęć",
+        "Albumy wydarzeń",
+        "Mapa GPS (OpenStreetMap)",
+        "Statystyki kolekcji",
+        "Cofanie operacji i automatyczne aktualizacje"
+      ]
+    },
+    "autoklik": {
+      "opis": "AutoKlik PDF klika w wybrane punkty ekranu, wykonuje zrzuty wskazanego obszaru i — po Twojej weryfikacji — zapisuje je do pliku PDF: nowego albo dopisuje do istniejącego.",
+      "funkcje": [
+        "Automatyczne klikanie w wybrane punkty",
+        "Zrzuty wybranego obszaru ekranu",
+        "Weryfikacja zrzutów przed zapisem",
+        "Zapis do nowego PDF lub dopisanie",
+        "Profile ustawień",
+        "F8 — pauza, F9 — stop"
+      ]
+    },
+    "ceny": {
+      "opis": "Ceny Max pokazuje maksymalne ceny paliw z oficjalnych ogłoszeń — na dziś i na jutro — wraz ze zmianami, historią i prostą podpowiedzią, kiedy tankowanie wyjdzie najkorzystniej.",
+      "funkcje": [
+        "Ceny Pb95, ON i Pb98 na dziś i jutro",
+        "Oficjalne dane, bez prognoz",
+        "Zmiany cen i historia z wykresem",
+        "Podpowiedź: tankuj dziś czy jutro",
+        "Kalkulator tankowania",
+        "Widżet i powiadomienia o zmianach"
+      ]
+    }
+  },
+  "conowego": {
+    "sortfoto": [
+      {
+        "wersja": "1.7.1",
+        "opis": "Przycisk „Postaw mi kawę”, przejście na .NET 10 oraz poprawki bezpieczeństwa i wydajności po audycie."
+      },
+      {
+        "wersja": "1.7.0",
+        "opis": "Duża aktualizacja: nowy silnik .NET 10, poprawki po audycie bezpieczeństwa i szybsze skanowanie."
+      },
+      {
+        "wersja": "1.6.6",
+        "opis": "Formularz kontaktowy w programie — wiadomość do autora bez podawania adresu e-mail na stronie."
+      },
+      {
+        "wersja": "wcześniej",
+        "opis": "Albumy wydarzeń, mapa zdjęć GPS, wykrywanie podobnych ujęć i automatyczne aktualizacje."
+      }
+    ],
+    "autoklik": [
+      {
+        "wersja": "2.9.8",
+        "opis": "Przycisk „Postaw mi kawę” w panelu bocznym i w oknie „O programie”."
+      },
+      {
+        "wersja": "2.9.7",
+        "opis": "Duży przycisk „Miejsce zapisu…” obok START oraz opcjonalny załącznik (plik lub screenshot) w kontakcie z autorem."
+      },
+      {
+        "wersja": "wcześniej",
+        "opis": "Profile ustawień, usuwanie duplikatów z auto-stopem, pauza F8 i stop F9, wznawianie serii."
+      }
+    ],
+    "ceny": [
+      {
+        "wersja": "v1.11",
+        "opis": "Przycisk „Postaw mi kawę” dokładnie w wybranym wariancie D."
+      },
+      {
+        "wersja": "v1.10",
+        "opis": "Przycisk wsparcia autora i dopracowanie wyglądu A3 z pływającą nawigacją."
+      },
+      {
+        "wersja": "wcześniej",
+        "opis": "Historia cen z wykresem, kalkulator tankowania, widżet na ekran główny i alerty o zmianach."
+      }
+    ]
   }
 }
