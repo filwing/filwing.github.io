@@ -53,6 +53,10 @@
   "conowego": {
     "sortfoto": [
       {
+        "wersja": "1.7.4",
+        "opis": "Przycisk „Portfolio” w menu i w „O programie”, powrót ikony H oraz sprawdzanie rozmycia i duplikatów w tle po skanowaniu."
+      },
+      {
         "wersja": "1.7.1",
         "opis": "Przycisk „Postaw mi kawę”, przejście na .NET 10 oraz poprawki bezpieczeństwa i wydajności po audycie."
       },
@@ -71,6 +75,10 @@
     ],
     "autoklik": [
       {
+        "wersja": "2.9.10",
+        "opis": "Przycisk „Portfolio” w menu bocznym i w oknie „O programie”."
+      },
+      {
         "wersja": "2.9.8",
         "opis": "Przycisk „Postaw mi kawę” w panelu bocznym i w oknie „O programie”."
       },
@@ -84,6 +92,18 @@
       }
     ],
     "ceny": [
+      {
+        "wersja": "v1.17",
+        "opis": "Przycisk „Portfolio” tylko raz, na dole ekranu głównego pod przyciskiem kawy."
+      },
+      {
+        "wersja": "v1.15",
+        "opis": "Naprawa alertów o cenach na jutro i ikona powiadomienia zgodna z ikoną aplikacji."
+      },
+      {
+        "wersja": "v1.14",
+        "opis": "Przycisk „Portfolio” na ekranie głównym i w sekcji o źródle cen oraz naprawa zamykania aplikacji przy włączaniu alertów."
+      },
       {
         "wersja": "v1.11",
         "opis": "Przycisk „Postaw mi kawę” dokładnie w wybranym wariancie D."
