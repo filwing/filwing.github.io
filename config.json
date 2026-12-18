@@ -2,6 +2,6 @@
   "widoczne": {
     "sortfoto": true,
     "autoklik": true,
-    "ceny": false
+    "ceny": true
   }
 }
