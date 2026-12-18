@@ -464,7 +464,7 @@
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cofanie operacji i automatyczne aktualizacje</li>
             </ul>
             <div class="app-actions">
-              <a class="btn btn-primary" href="https://github.com/filwing/segregator-zdjec/releases/latest" target="_blank" rel="noopener">
+              <a class="btn btn-primary" href="https://github.com/filwing/sortfoto-wydania/releases/latest" target="_blank" rel="noopener">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 Pobierz dla Windows
               </a>
@@ -505,7 +505,7 @@
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#e23b3b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>F8 — pauza, F9 — stop</li>
             </ul>
             <div class="app-actions">
-              <a class="btn btn-primary" href="https://github.com/filwing/autoklik-pdf/releases/latest" target="_blank" rel="noopener" style="background:linear-gradient(120deg,#d92d20,#f04438);box-shadow:0 12px 24px -10px rgba(217,45,32,.5)">
+              <a class="btn btn-primary" href="https://github.com/filwing/autoklik-pdf-wydania/releases/latest" target="_blank" rel="noopener" style="background:linear-gradient(120deg,#d92d20,#f04438);box-shadow:0 12px 24px -10px rgba(217,45,32,.5)">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 Pobierz dla Windows
               </a>
@@ -545,7 +545,7 @@
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#1f9d55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Widżet i powiadomienia o zmianach</li>
             </ul>
             <div class="app-actions">
-              <a class="btn btn-primary" href="https://github.com/filwing/ceny-paliw/releases/latest" target="_blank" rel="noopener" style="background:linear-gradient(120deg,#157347,#1f9d55);box-shadow:0 12px 24px -10px rgba(31,157,85,.5)">
+              <a class="btn btn-primary" href="https://github.com/filwing/ceny-max-wydania/releases/latest" target="_blank" rel="noopener" style="background:linear-gradient(120deg,#157347,#1f9d55);box-shadow:0 12px 24px -10px rgba(31,157,85,.5)">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 Pobierz na Androida
               </a>
@@ -881,7 +881,7 @@
 
   // Wersje programów pobierane automatycznie z GitHuba (najnowsze wydanie).
   // Gdy API jest niedostępne, zostaje wersja wpisana w HTML jako zapasowa.
-  var REPOS = { sortfoto:'segregator-zdjec', autoklik:'autoklik-pdf', ceny:'ceny-paliw' };
+  var REPOS = { sortfoto:'sortfoto-wydania', autoklik:'autoklik-pdf-wydania', ceny:'ceny-max-wydania' };
   Object.keys(REPOS).forEach(function(key){
     fetch('https://api.github.com/repos/filwing/' + REPOS[key] + '/releases/latest',
           { headers:{ 'Accept':'application/vnd.github+json' } })
