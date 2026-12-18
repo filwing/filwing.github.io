@@ -1,1 +1,7 @@
-{"widoczne":{"autoklik":true,"ceny":true,"sortfoto":true}}
+{
+  "widoczne": {
+    "sortfoto": true,
+    "autoklik": true,
+    "ceny": false
+  }
+}
