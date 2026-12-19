@@ -113,6 +113,10 @@
     ],
     "ceny": [
       {
+        "wersja": "v1.20",
+        "opis": "Nowy wygląd Jasny Ultra, nowa ikona zielonej kropli i dopracowany widget."
+      },
+      {
         "wersja": "v1.19",
         "opis": "Widget sam pobiera świeże ceny, alerty w oknach popołudniowych i wieczornych, łagodniejsze zapytania do gov.pl."
       },
