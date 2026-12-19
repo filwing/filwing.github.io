@@ -83,6 +83,10 @@
     ],
     "autoklik": [
       {
+        "wersja": "2.10.1",
+        "opis": "Przy błędzie sprawdzania aktualizacji program pokazuje konkretny powód po polsku i przycisk „Pobierz instalator ręcznie”."
+      },
+      {
         "wersja": "2.10.0",
         "opis": "Przejście na aktualny silnik .NET 10 LTS i Avalonia 12, bez zmiany wyglądu i obsługi programu."
       },
