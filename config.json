@@ -53,6 +53,10 @@
   "conowego": {
     "sortfoto": [
       {
+        "wersja": "1.7.7",
+        "opis": "Przy błędzie sprawdzania aktualizacji program pokazuje konkretny powód po polsku i przycisk „Pobierz instalator ręcznie”."
+      },
+      {
         "wersja": "1.7.6",
         "opis": "Poprawione odstępy napisów w menu i strzałka przycisku Portfolio."
       },
