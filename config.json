@@ -113,6 +113,10 @@
     ],
     "ceny": [
       {
+        "wersja": "v1.19",
+        "opis": "Widget sam pobiera świeże ceny, alerty w oknach popołudniowych i wieczornych, łagodniejsze zapytania do gov.pl."
+      },
+      {
         "wersja": "v1.18",
         "opis": "Niezawodne sprawdzanie aktualizacji przy starcie oraz przycisk „Sprawdź aktualizacje” z jasnym wynikiem."
       },
