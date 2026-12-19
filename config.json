@@ -53,6 +53,10 @@
   "conowego": {
     "sortfoto": [
       {
+        "wersja": "1.7.5",
+        "opis": "Nowe ikony menu w gradientowych znaczkach oraz poprawki po audycie, w tym naprawiony panel szczegółów."
+      },
+      {
         "wersja": "1.7.4",
         "opis": "Przycisk „Portfolio” w menu i w „O programie”, powrót ikony H oraz sprawdzanie rozmycia i duplikatów w tle po skanowaniu."
       },
@@ -75,6 +79,10 @@
     ],
     "autoklik": [
       {
+        "wersja": "2.10.0",
+        "opis": "Przejście na aktualny silnik .NET 10 LTS i Avalonia 12, bez zmiany wyglądu i obsługi programu."
+      },
+      {
         "wersja": "2.9.10",
         "opis": "Przycisk „Portfolio” w menu bocznym i w oknie „O programie”."
       },
@@ -92,6 +100,10 @@
       }
     ],
     "ceny": [
+      {
+        "wersja": "v1.18",
+        "opis": "Niezawodne sprawdzanie aktualizacji przy starcie oraz przycisk „Sprawdź aktualizacje” z jasnym wynikiem."
+      },
       {
         "wersja": "v1.17",
         "opis": "Przycisk „Portfolio” tylko raz, na dole ekranu głównego pod przyciskiem kawy."
