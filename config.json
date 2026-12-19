@@ -53,6 +53,10 @@
   "conowego": {
     "sortfoto": [
       {
+        "wersja": "1.7.6",
+        "opis": "Poprawione odstępy napisów w menu i strzałka przycisku Portfolio."
+      },
+      {
         "wersja": "1.7.5",
         "opis": "Nowe ikony menu w gradientowych znaczkach oraz poprawki po audycie, w tym naprawiony panel szczegółów."
       },
