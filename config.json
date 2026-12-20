@@ -53,6 +53,10 @@
   "conowego": {
     "sortfoto": [
       {
+        "wersja": "1.7.8",
+        "opis": "Powiadomienie o nieudanym sprawdzeniu aktualizacji przy starcie, jeden folder danych z bezpieczną migracją oraz odświeżone README i CodeQL na .NET 10."
+      },
+      {
         "wersja": "1.7.7",
         "opis": "Przy błędzie sprawdzania aktualizacji program pokazuje konkretny powód po polsku i przycisk „Pobierz instalator ręcznie”."
       },
