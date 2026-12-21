@@ -117,6 +117,10 @@
     ],
     "ceny": [
       {
+        "wersja": "v1.21",
+        "opis": "Zabezpieczenie parsera gov.pl (jsoup), dziennik błędów z wysyłką raportu, przycisk Obtainium."
+      },
+      {
         "wersja": "v1.20",
         "opis": "Nowy wygląd Jasny Ultra, nowa ikona zielonej kropli i dopracowany widget."
       },
