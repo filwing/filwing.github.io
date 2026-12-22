@@ -53,6 +53,10 @@
   "conowego": {
     "sortfoto": [
       {
+        "wersja": "1.7.9",
+        "opis": "Migracja folderu danych ze znacznikiem zakończenia oraz „Folder danych” w Ustawieniach z usuwaniem starego folderu."
+      },
+      {
         "wersja": "1.7.8",
         "opis": "Powiadomienie o nieudanym sprawdzeniu aktualizacji przy starcie, jeden folder danych z bezpieczną migracją oraz odświeżone README i CodeQL na .NET 10."
       },
