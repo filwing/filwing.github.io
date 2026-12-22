@@ -53,6 +53,10 @@
   "conowego": {
     "sortfoto": [
       {
+        "wersja": "1.7.10",
+        "opis": "Szybsze grupowanie duplikatów przy dużych archiwach; sprawdzanie rozmytych zdjęć dopiero po wejściu w widok Rozmyte, jedno dekodowanie dla ostrości, podobnych i miniaturek; równoległe kopiowanie małych plików z weryfikacją."
+      },
+      {
         "wersja": "1.7.9",
         "opis": "Migracja folderu danych ze znacznikiem zakończenia oraz „Folder danych” w Ustawieniach z usuwaniem starego folderu."
       },
